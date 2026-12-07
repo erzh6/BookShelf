@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Author List</title>
+</head>
+<body>
+    <p>
+        <a th:href="@{/ui/books}">Books</a> |
+        <a th:href="@{/ui/authors}">Authors</a> |
+        <a th:href="@{/ui/genres}">Genres</a>
+    </p>
+
+    <h2>Author List</h2>
+    <p><a th:href="@{/ui/authors/new}">Add New Author</a></p>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Full name</th>
+            <th>Birth year</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="author : ${authors}">
+            <td th:text="${author.id}">1</td>
+            <td th:text="${author.fullName}">Chingiz Aitmatov</td>
+            <td th:text="${author.birthYear}">1928</td>
+            <td>
+                <a th:href="@{/ui/authors/edit/{id}(id=${author.id})}">Edit</a>
+                <a th:href="@{/ui/authors/delete/{id}(id=${author.id})}"
+                   onclick="return confirm('Are you sure you want to delete this author?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>

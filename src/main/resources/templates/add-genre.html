@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Genre</title>
+</head>
+<body>
+
+<h2>Add New Genre</h2>
+
+<p th:if="${error}" th:text="${error}" style="color: red;">Error</p>
+
+<form th:action="@{/ui/genres/save}" th:object="${genre}" method="post">
+    <p>
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" th:field="*{name}" maxlength="50" required />
+    </p>
+
+    <button type="submit">Save Genre</button>
+    <br>
+    <a th:href="@{/ui/genres}">Cancel</a>
+</form>
+
+</body>
+</html>

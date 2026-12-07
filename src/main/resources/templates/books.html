@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book List</title>
+</head>
+<body>
+    <p>
+        <a th:href="@{/ui/books}">Books</a> |
+        <a th:href="@{/ui/authors}">Authors</a> |
+        <a th:href="@{/ui/genres}">Genres</a>
+    </p>
+
+    <h2>Book List</h2>
+    <p><a th:href="@{/ui/books/new}">Add New Book</a></p>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>ISBN</th>
+            <th>Year</th>
+            <th>Total copies</th>
+            <th>Available</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books}">
+            <td th:text="${book.id}">1</td>
+            <td th:text="${book.title}">Jamilya</td>
+            <td th:text="${book.isbn}">9785170900000</td>
+            <td th:text="${book.publishYear}">1958</td>
+            <td th:text="${book.totalCopies}">5</td>
+            <td th:text="${book.availableCopies}">5</td>
+            <td>
+                <a th:href="@{/ui/books/edit/{id}(id=${book.id})}">Edit</a>
+                <a th:href="@{/ui/books/delete/{id}(id=${book.id})}"
+                   onclick="return confirm('Are you sure you want to delete this book?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>

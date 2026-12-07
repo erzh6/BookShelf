@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Author</title>
+</head>
+<body>
+
+<h2>Add New Author</h2>
+
+<form th:action="@{/ui/authors/save}" th:object="${author}" method="post">
+    <p>
+        <label for="fullName">Full name:</label><br>
+        <input type="text" id="fullName" th:field="*{fullName}" required />
+    </p>
+
+    <p>
+        <label for="birthYear">Birth year:</label><br>
+        <input type="number" id="birthYear" th:field="*{birthYear}" />
+    </p>
+
+    <button type="submit">Save Author</button>
+    <br>
+    <a th:href="@{/ui/authors}">Cancel</a>
+</form>
+
+</body>
+</html>

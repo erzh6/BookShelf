@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Book</title>
+</head>
+<body>
+
+<h2>Add New Book</h2>
+
+<p th:if="${error}" th:text="${error}" style="color: red;">Error</p>
+
+<form th:action="@{/ui/books/save}" th:object="${book}" method="post">
+    <p>
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" th:field="*{title}" required />
+    </p>
+
+    <p>
+        <label for="isbn">ISBN:</label><br>
+        <input type="text" id="isbn" th:field="*{isbn}" maxlength="17" required />
+    </p>
+
+    <p>
+        <label for="publishYear">Year:</label><br>
+        <input type="number" id="publishYear" th:field="*{publishYear}" />
+    </p>
+
+    <p>
+        <label for="totalCopies">Total copies:</label><br>
+        <input type="number" id="totalCopies" th:field="*{totalCopies}" min="1" required />
+    </p>
+
+    <button type="submit">Save Book</button>
+    <br>
+    <a th:href="@{/ui/books}">Cancel</a>
+</form>
+
+</body>
+</html>

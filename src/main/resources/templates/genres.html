@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Genre List</title>
+</head>
+<body>
+    <p>
+        <a th:href="@{/ui/books}">Books</a> |
+        <a th:href="@{/ui/authors}">Authors</a> |
+        <a th:href="@{/ui/genres}">Genres</a>
+    </p>
+
+    <h2>Genre List</h2>
+    <p><a th:href="@{/ui/genres/new}">Add New Genre</a></p>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="genre : ${genres}">
+            <td th:text="${genre.id}">1</td>
+            <td th:text="${genre.name}">Novel</td>
+            <td>
+                <a th:href="@{/ui/genres/edit/{id}(id=${genre.id})}">Edit</a>
+                <a th:href="@{/ui/genres/delete/{id}(id=${genre.id})}"
+                   onclick="return confirm('Are you sure you want to delete this genre?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>
